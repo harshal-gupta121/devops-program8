@@ -1,0 +1,29 @@
+Step 0: prepare
+    minikube status
+    kubectl get nodes
+
+Step 1: Create the YAML with the command
+    kubectl run python-pod --image=python:3.12-slim --restart=Never --dry-run=client -o yaml --command -- python -u -c "import time; print('Welcome to Kubernetes'); print('Python Pod is running'); time.sleep(3600)" > python-pod.yaml
+
+Step 2: Check the file
+    cat python-pod.yaml
+
+Step 3: Apply the file
+    kubectl apply -f python-pod.yaml
+
+Step 4: Wait until the pod is running
+    kubectl get pods
+    kubectl get pods -w
+
+Step 5: Check the Python version
+    kubectl exec -it python-pod -- python --version
+
+Step 6: Run one-line Python programs
+    kubectl exec -it python-pod -- python -c "print('Hello Students')"
+    kubectl exec -it python-pod -- python -c "a=10; b=20; print('Sum =', a+b)"
+
+Step 7: Delete the pod
+    kubectl delete -f python-pod.yaml
+
+
+
